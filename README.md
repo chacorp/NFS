@@ -150,7 +150,7 @@ python train.py \
 
 
 ## 5. Evaluation
-TBD ... 
+For NFS evaluation, pass the training run directory via `--ckpt`. [evaluation.py](evaluation.py) reads `<run-directory>/train_opts.yml` before constructing the evaluator. Check that this file exists alongside the run artifacts. The `--NFR` branch instead reads `--config` (default `config/train.yml`).
 
 
 ## Acknowledgement
