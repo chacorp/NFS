@@ -46,6 +46,8 @@ def transform_string(s):
     return s[0].upper() + s[1:]
 
 def main(csv_file_path, out_path="output"):
+    if not has_ICT_orig:
+        raise ModuleNotFoundError("ICT-FaceKit face_model_io is required under third_party/ICT-FaceKit/Scripts")
     
     # Create a new FaceModel and load the model
     face_model = face_model_io.load_face_model('./third_party/ICT-FaceKit/FaceXModel')
@@ -95,9 +97,6 @@ def main(csv_file_path, out_path="output"):
         
 
 if __name__ == '__main__':
-    if not has_ICT_orig:
-        logging.error('No face_model_io Module found!')
-            
     # Example usage:
     csv_file_path = r"/data/sihun/arkit_CSH/MySlate_7_iPhone.csv"
     out_path = r"/data/sihun/arkit_CSH"
